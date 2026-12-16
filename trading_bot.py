@@ -771,6 +771,13 @@ else:
         st.rerun()
 
 # UI rerun may be frequent; external quotes remain cached for 5 minutes.
+refresh_seconds = st.sidebar.number_input(
+    "Dashboard aktualisieren (Sekunden)",
+    min_value=2,
+    max_value=3600,
+    value=30,
+    step=1
+)
 st_autorefresh(interval=int(refresh_seconds * 1000), key="custom_refresh_v6")
 
 # Get current portfolio mark before the risk check.
