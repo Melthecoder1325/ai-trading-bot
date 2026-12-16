@@ -707,13 +707,52 @@ def closed_trade_stats():
 st.title("🤖 AI TRADING BOT — COMPLETE LAB")
 st.caption("Marktscanner · Paper Trading · Risikomanagement · Strategie-Vergleich · Backtesting")
 st.warning(
-    "Ausschließlich Paper Trading. Keine Broker-Verbindung und keine Echtgeld-Orders. "
-    "Die Analyse ist regelbasierte Technik, keine echte KI und keine Gewinnprognose."
+    "Echtgeld ist noch nicht verfügbar. Der Schalter „Echtgeldmodus (Vorschau)“ "
+    "ändert nur die Farben und die Statusanzeige. Es besteht keine Broker-Verbindung "
+    "und es werden niemals echte Orders gesendet. Die Analyse ist regelbasiert, "
+    "keine echte KI und keine Gewinnprognose."
 )
 
 with st.sidebar:
     st.header("⚙️ Einstellungen")
+    real_mode_preview = st.toggle(
+        "Echtgeldmodus (Vorschau)",
+        value=False,
+        help="Ändert nur die Darstellung. Es gibt noch keine Broker-Verbindung und keine Echtgeld-Orders."
+    )
     auto_enabled = st.toggle("Automatisches Paper Trading", value=False)
+
+# The real-money switch is deliberately visual-only until a broker integration,
+# secure credential handling, order validation and explicit live-trading safeguards exist.
+if real_mode_preview:
+    auto_enabled = False
+    st.markdown("""
+    <style>
+      .stApp, [data-testid="stAppViewContainer"] {
+        background: #210f14 !important;
+      }
+      [data-testid="stSidebar"] {
+        background: #2b1119 !important;
+      }
+      [data-testid="stHeader"] {
+        background: rgba(33, 15, 20, 0.95) !important;
+      }
+    </style>
+    """, unsafe_allow_html=True)
+    st.error(
+        "🔴 ECHTGELDMODUS – VORSCHAU AKTIV | "
+        "Es wird KEIN echtes Geld eingesetzt. Keine Broker-Verbindung; "
+        "echte Käufe und Verkäufe sind noch nicht verfügbar."
+    )
+else:
+    st.markdown("""
+    <style>
+      .stApp, [data-testid="stAppViewContainer"] {
+        background: #111820 !important;
+      }
+    </style>
+    """, unsafe_allow_html=True)
+    st.success("🟢 PAPER-TRADING-MODUS AKTIV | Es wird ausschließlich virtuell gehandelt.")
     refresh_seconds = st.number_input("Dashboard aktualisieren (Sekunden)", 2, 3600, 30, 1)
     selected_strategy = st.selectbox("Strategie für Scanner/Auto-Trading", STRATEGIES)
     stop_pct = st.slider("Stop-Loss (%)", 1.0, 15.0, 3.0, 0.5)
